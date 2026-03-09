@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSC Discipline Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="container-wide">
+        <h1>Discipline & HSC Prep</h1>
+        <div id="dailyQuote" class="quote-container">"Dhaka University is waiting. One chapter closer."</div>
+        
+        <div class="reward-zone">
+            <h3>🎁 Reward Progress: <span id="rewardText">Loading...</span></h3>
+            <p>Current Streak: <span id="streakCount">0</span> Days</p>
+        </div>
+
+        <div class="countdown-container">
+            <div class="countdown-item">
+                <span class="countdown-label">HSC Countdown</span>
+                <span id="hscDays" class="countdown-days">--</span>
+                <span class="countdown-sub">Days to July 20</span>
+            </div>
+            <div class="countdown-divider"></div>
+            <div class="countdown-item">
+                <span class="countdown-label">Admission Goal</span>
+                <span id="admDays" class="countdown-days">--</span>
+                <span class="countdown-sub">Days Remaining</span>
+            </div>
+        </div>
+
+        <div class="timer-zone">
+            <div class="timer-display" id="timer">25:00</div>
+            <div class="timer-controls">
+                <button onclick="startTimer()" id="startBtn">Start Focus</button>
+                <button onclick="pauseTimer()" style="background:#f59e0b">Pause</button>
+                <button onclick="resetTimer()" style="background:#64748b">Reset</button>
+<div class="session-log">
+<div class="time-stats">
+    <div class="stat-box">Focus Today: <span id="dailyTime">0</span> mins</div>
+    <div class="stat-box">All-Time Focus: <span id="totalTime">0</span> mins</div>
+</div>
+    <span>Focus Sessions Today: </span>
+    <span id="sessionCount" class="session-number">0</span>
+</div>
+            </div>
+        </div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" id="choreInput" placeholder="Add Subject (Botany, etc)...">
+                <button onclick="addChore()">Add Subject</button>
+            </div>
+            <div class="input-group">
+                <input type="text" id="habitInput" placeholder="Add Habit (No Screen, etc)...">
+                <button onclick="addHabit()" class="habit-btn">Add Habit</button>
+            </div>
+            <div class="goal-group">
+                <label>Daily Study Goal:</label>
+                <input type="number" id="goalInput" value="2" min="1" onchange="saveGoal()">
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead><tr id="dateHeader"></tr></thead>
+                <tbody id="taskBody"></tbody>
+            </table>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="score-card daily">
+                <h4>Daily Study Score</h4>
+                <div class="score-value"><span id="dailyScore">0</span>%</div>
+            </div>
+            <div class="score-card weekly">
+                <h4>Weekly Avg</h4>
+                <div class="score-value"><span id="weeklyScore">0</span>%</div>
+            </div>
+            <div class="score-card overall">
+                <h4>Overall Mastery</h4>
+                <div class="score-value"><span id="finalScore">0</span>%</div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
